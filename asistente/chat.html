@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asistente Virtual</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Asistente Virtual</h1>
+    <nav>
+      <a href="index.html">Inicio</a>
+      <a href="chat.html">Asistente</a>
+      <a href="info.html">Información</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- Principal -->
+    <section class="card main">
+      <h3>Mapa: Unidades de Salud</h3>
+      <div class="map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126743.87346882336!2d-86.33763558270913!3d12.13629278168844!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8f712f6d6f8f0a85%3A0x8c1f2c3b8d6f1a8a!2sManagua!5e0!3m2!1ses!2sni!4v0000000000000"
+          width="100%" height="240" style="border:0;" allowfullscreen loading="lazy"></iframe>
+      </div>
+
+      <h3 style="margin-top:16px">Calendario de jornadas</h3>
+      <div class="calendar">
+        <ul>
+          <li><strong>12 Sep 2025</strong> - Jornada de vacunación: Centro de Salud San José</li>
+          <li><strong>20 Sep 2025</strong> - Feria de salud: Unidad móvil - Barrio Central</li>
+          <li><strong>02 Oct 2025</strong> - Clínicas gratuitas: control diabetes</li>
+          <li><strong>16 Oct 2025</strong> - Campaña de vacunación infantil</li>
+        </ul>
+      </div>
+
+      <h3 style="margin-top:16px">Preclasificación de síntomas</h3>
+      <form id="symptomForm" class="card">
+        <label><input type="checkbox" name="symptom" value="fiebre"> Fiebre</label>
+        <label><input type="checkbox" name="symptom" value="tos"> Tos</label>
+        <label><input type="checkbox" name="symptom" value="dolor_garganta"> Dolor de garganta</label>
+        <label><input type="checkbox" name="symptom" value="dificultad_respirar"> Dificultad para respirar</label>
+        <label><input type="checkbox" name="symptom" value="dolor_cabeza"> Dolor de cabeza</label>
+        <label><input type="checkbox" name="symptom" value="vomito"> Vómito</label>
+        <button type="button" id="evaluateBtn">Evaluar</button>
+        <div id="evalResult"></div>
+      </form>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="card sidebar">
+      <h3>Consejos rápidos</h3>
+      <ul class="tips">
+        <li>💧 Bebe agua con frecuencia.</li>
+        <li>🛌 Descansa lo suficiente.</li>
+        <li>💉 Mantén tus vacunas al día.</li>
+        <li>🚨 Busca ayuda si tienes dificultad respiratoria.</li>
+      </ul>
+
+      <h3 style="margin-top:16px">Preguntas frecuentes</h3>
+      <ol>
+        <li>¿Qué hago si tengo fiebre?</li>
+        <li>¿Cómo prevenir la influenza?</li>
+        <li>¿Cuándo ir a emergencias?</li>
+      </ol>
+
+      <h3 style="margin-top:16px">Chatbot</h3>
+      <div class="chat-container">
+        <div id="chat-box" class="chat-box"></div>
+        <div class="chat-input">
+          <input type="text" id="user-input" placeholder="Escribe tu pregunta...">
+          <button onclick="sendMessage()">Enviar</button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Asistente Virtual de Salud</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
